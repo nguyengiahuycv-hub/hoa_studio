@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nghịch Thủy Hàn - Cẩm nang hình ảnh</title>
+<meta name="claude:search" content="Trang thông tin hình ảnh về game Nghịch Thủy Hàn: Đặc kỹ và Trang bị theo phiên bản, Tuyệt kỹ, Đồng hành. Người xem chọn mục từ menu và bấm vào ảnh để phóng to.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3faff;--card:#fff;--ink:#16324a;--mute:#5b758a;--sky:#1479d6;--dk:#d9354b;--tb:#00765f;--sun:#ffc93c;--line:#d3e8f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f2233;--card:#183248;--ink:#eaf6ff;--mute:#a7c1d4;--sky:#6cc0ff;--dk:#ff8b98;--tb:#4fdcbc;--line:#2b4b66;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f2233;--card:#183248;--ink:#eaf6ff;--mute:#a7c1d4;--sky:#6cc0ff;--dk:#ff8b98;--tb:#4fdcbc;--line:#2b4b66;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.3;margin:0}
+header{text-align:center;padding:36px 16px 28px;background:radial-gradient(circle at 88% 28%,var(--sun) 0 32px,transparent 33px),linear-gradient(#bfe6ff,#d9fbef);color:#16324a}
+h1{font-size:clamp(2.2rem,8vw,4rem)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:3px solid var(--sky);padding:8px}
+.row{display:flex;gap:8px;overflow-x:auto;max-width:1100px;margin:auto;padding:3px}
+button,select,input{font:600 .9rem "Be Vietnam Pro",system-ui,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;white-space:nowrap;cursor:pointer}
+button.on{background:var(--sky);border-color:var(--sky);color:var(--card)}
+:focus-visible{outline:3px solid var(--sun)}
+main{max-width:1100px;margin:auto;padding:20px 14px 60px}
+.group{--c:var(--sky)}.dk{--c:var(--dk)}.tb{--c:var(--tb)}
+h2{color:var(--c);font-size:1.8rem;margin:22px 0 8px;scroll-margin-top:130px}
+section{background:var(--card);border-left:6px solid var(--c);border-radius:6px 18px 18px 6px;padding:14px;margin:12px 0;scroll-margin-top:130px}
+#body{scroll-margin-top:130px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr));gap:10px;margin-top:10px}
+figure{margin:0;position:relative}
+figure img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--bg);border-radius:12px;cursor:zoom-in;display:block}
+figure button{position:absolute;top:6px;right:6px;padding:2px 10px}
+.empty{color:var(--mute);margin:6px 0 0}
+#admin{display:none;gap:8px;flex-wrap:wrap}
+dialog{border:0;background:transparent;padding:0;max-width:96vw}dialog img{max-width:96vw;max-height:88vh;display:block}
+dialog::backdrop{background:#061421e6}
+#msg{color:var(--dk);font-weight:600}
+</style></head><body>
+<header><h1>Nghịch Thủy Hàn</h1><p>Cẩm nang hình ảnh: Đặc kỹ, Trang bị, Tuyệt kỹ và Đồng hành</p></header>
+<nav aria-label="Menu nhảy"><div class="row" id="top"></div><div class="row" id="sub"></div></nav>
+<main>
+<div id="body"></div></main>
+<dialog id="zoom"><img alt="Ảnh phóng to"></dialog>
+<script src="data.js"></script>
+<script>
+const DK=["Vũ khí","Áo Uyển","Đai","Giày","Dây chuyền"],TB=["Vũ khí","Nón","Áo","Hộ Uyển","Đai","Bao tay","Giày","Trạc","Nhẫn","Dây chuyền"];
+const slug=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[đĐ]/g,"d").toLowerCase().replace(/ /g,"-");
+const imgs=(window.IMAGES||[]).map(p=>p.split("/"));
+const vers=[...new Set(["2.2","2.3","3.1","3.2","3.3",...imgs.filter(p=>p[2]==="dac-ky"||p[2]==="trang-bi").map(p=>p[1])])].sort((a,b)=>a.localeCompare(b,"vi",{numeric:true}));
+const fixed={"tuyet-ky":"Tuyệt kỹ","dong-hanh":"Đồng hành"};
+const secs=[...new Set([...Object.keys(fixed),...imgs.filter(p=>p.length===3).map(p=>p[1])])];
+let cur="v:"+vers[0];
+const $=s=>document.querySelector(s),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const go=id=>document.getElementById(id)?.scrollIntoView();
+function gallery(title,dir,id){
+  const list=imgs.filter(p=>p.slice(0,-1).join("/")===dir);
+  const grid=el("div",{className:"grid"},...list.map(p=>{const im=el("img",{src:p.map(encodeURIComponent).join("/"),alt:title,loading:"lazy",onclick:()=>{$("#zoom img").src=im.src;$("#zoom").showModal()}});return el("figure",{},im)}));
+  return el("section",{id},el("h3",{textContent:title}),list.length?grid:el("p",{className:"empty",textContent:"Chưa có ảnh."}));
+}
+function render(){
+  const tabs=[...vers.map(v=>["v:"+v,"Bản "+v]),...secs.map(s=>["s:"+s,fixed[s]||s])];
+  $("#top").replaceChildren(...tabs.map(([k,t])=>el("button",{textContent:t,className:k===cur?"on":"",onclick:()=>{cur=k;render();go("body")}})));
+  const sub=$("#sub"),body=$("#body"),name=cur.slice(2);
+  sub.replaceChildren();body.replaceChildren();
+  if(cur[0]==="s"){const t=fixed[name]||name;body.append(el("div",{className:"group"},el("h2",{textContent:t}),gallery(t,"images/"+name,"s0")));return}
+  [["dk","Đặc kỹ","dac-ky",DK],["tb","Trang bị","trang-bi",TB]].forEach(([g,t,d,parts])=>{
+    const sel=el("select",{ariaLabel:"Nhảy tới phần trong "+t},el("option",{textContent:t+": chọn phần",value:""}),...parts.map((p,i)=>el("option",{textContent:p,value:g+i})));
+    sel.onchange=()=>{go(sel.value);sel.value=""};
+    sub.append(el("button",{textContent:t,onclick:()=>go(g)}),sel);
+    body.append(el("div",{className:"group "+g},el("h2",{id:g,textContent:t+" "+name}),...parts.map((p,i)=>gallery(p,`images/${name}/${d}/${slug(p)}`,g+i))));
+  });
+}
+$("#zoom").onclick=()=>$("#zoom").close();
+render();
+</script></body></html>
